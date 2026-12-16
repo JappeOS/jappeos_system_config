@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install JappeOS
+Exec=/usr/bin/jappeos_installer
+TryExec=/usr/bin/jappeos_installer
+Terminal=false
+StartupNotify=true

@@ -5,7 +5,7 @@ pkgname=(
 )
 
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="JappeOS system configuration"
 arch=('any')
 url="https://github.com/JappeOS/$pkgbase"
@@ -76,6 +76,10 @@ package_jappeos_system_config_live() {
         relative_path="${file#"$startdir/config_live/scripts/"}"
         install -Dm755 "$file" "$pkgdir/usr/lib/jappeos/$relative_path"
     done < <(find "$startdir/config_live/scripts" -type f -print0)
+
+    install -Dm644 \
+        "$startdir/config_live/xdg/autostart/jappeos-installer.desktop" \
+        "$pkgdir/etc/xdg/autostart/jappeos-installer.desktop"
 
     install -d "$pkgdir/etc/cloud"
     cp -R --no-preserve=ownership "$startdir/config_live/cloud/." \
