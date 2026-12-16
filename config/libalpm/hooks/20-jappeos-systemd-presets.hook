@@ -1,0 +1,18 @@
+[Trigger]
+Operation = Install
+Type = Path
+Target = usr/lib/systemd/system/*.service
+Target = usr/lib/systemd/system/*.socket
+Target = usr/lib/systemd/system/*.timer
+Target = usr/lib/systemd/system/*.path
+Target = usr/lib/systemd/system/*.target
+Target = usr/lib/systemd/system/*.mount
+Target = usr/lib/systemd/system/*.automount
+Target = usr/lib/systemd/system/*.slice
+
+[Action]
+Description = Applying JappeOS systemd presets to newly installed units
+When = PostTransaction
+Depends = systemd
+NeedsTargets
+Exec = /usr/lib/jappeos/apply-systemd-presets

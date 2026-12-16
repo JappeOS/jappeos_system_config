@@ -1,0 +1,21 @@
+# JappeOS live environment configuration
+
+# Live environment functionality
+enable choose-mirror.service
+enable pacman-init.service
+enable livecd-talk.service
+enable livecd-alsa-unmuter.service
+
+# Update mirrors on live boot
+enable reflector.service
+disable reflector.timer
+
+# Remote installation support
+enable sshd.service
+
+# Disable cloud-init
+disable cloud-init-local.service
+disable cloud-init-main.service
+disable cloud-init-network.service
+disable cloud-config.service
+disable cloud-final.service

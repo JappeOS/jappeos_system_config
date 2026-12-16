@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+
+set -euo pipefail
+
+units=()
+
+while IFS= read -r path; do
+    unit="${path##*/}"
+    units+=("$unit")
+done
+
+if ((${#units[@]})); then
+    systemctl preset "${units[@]}"
+fi

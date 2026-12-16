@@ -1,0 +1,42 @@
+# JappeOS base system configuration
+
+# System core
+enable jappeos-core.service
+enable auto-cpufreq.service
+
+# Boot screen
+enable plymouth-start.service
+enable plymouth-quit.service
+enable plymouth-quit-wait.service
+
+# Networking
+disable systemd-networkd.service
+disable systemd-resolved.service
+disable systemd-networkd-wait-online.service
+enable NetworkManager.service
+
+# Time synchronization
+enable systemd-timesyncd.service
+
+# Update mirrors
+disable reflector.service
+enable reflector.timer
+
+# Virtual machine integration
+enable hv_kvp_daemon.service
+enable hv_vss_daemon.service
+enable vboxservice.service
+enable vmtoolsd.service
+enable vmware-vmblock-fuse.service
+
+# Hardware support
+enable ModemManager.service
+enable iwd.service
+enable pcscd.socket
+
+# Enable cloud-init
+enable cloud-init-local.service
+enable cloud-init-main.service
+enable cloud-init-network.service
+enable cloud-config.service
+enable cloud-final.service
