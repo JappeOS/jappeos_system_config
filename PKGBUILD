@@ -4,8 +4,8 @@ pkgname=(
     'jappeos_system_config_live'
 )
 
-pkgver=1.0.0
-pkgrel=2
+pkgver=1.0.1
+pkgrel=1
 pkgdesc="JappeOS system configuration"
 arch=('any')
 url="https://github.com/JappeOS/$pkgbase"
@@ -36,6 +36,10 @@ package_jappeos_system_config() {
     install -d "$pkgdir/usr/lib/motd.d"
     cp -R --no-preserve=ownership "$startdir/config/motd.d/." \
         "$pkgdir/usr/lib/motd.d/"
+    
+    install -d "$pkgdir/usr/lib/NetworkManager"
+    cp -R --no-preserve=ownership "$startdir/config/NetworkManager/." \
+        "$pkgdir/usr/lib/NetworkManager/"
 
     install -d "$pkgdir/usr/lib/pacman.d"
     cp -R --no-preserve=ownership "$startdir/config/pacman.d/." \
