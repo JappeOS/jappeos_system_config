@@ -14,6 +14,7 @@ disable systemd-networkd.service
 disable systemd-resolved.service
 disable systemd-networkd-wait-online.service
 enable NetworkManager.service
+enable avahi-daemon.service
 
 # Time synchronization
 enable systemd-timesyncd.service
